@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_StagingBridge – Admin Menu Configuration
+ * ============================================================
+ *
+ *  • Staging Bridge (non-clickable section)
+ *      ├ Help (the manual)
+ *      └ About (what it bridges, and how to verify it)
+ *
+ * @package   SMCstylus_StagingBridge
+ * @category  Configuration
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_StagingBridge::section"
+             title="Staging Bridge"
+             module="SMCstylus_StagingBridge"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="160"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_StagingBridge::help"
+             title="Help"
+             module="SMCstylus_StagingBridge"
+             parent="SMCstylus_StagingBridge::section"
+             action="smcstagingbridge/help/index"
+             sortOrder="155"
+             resource="SMCstylus_StagingBridge::help"/>
+        <add id="SMCstylus_StagingBridge::about"
+             title="About"
+             module="SMCstylus_StagingBridge"
+             parent="SMCstylus_StagingBridge::section"
+             action="smcstagingbridge/about/index"
+             sortOrder="161"
+             resource="SMCstylus_StagingBridge::about"/>
+    </menu>
+</config>

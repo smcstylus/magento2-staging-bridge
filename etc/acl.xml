@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_StagingBridge – ACL Configuration
+ * ============================================================
+ *
+ * @package   SMCstylus_StagingBridge
+ * @category  Security
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="SMCstylus_MainCore::root" title="SMCstylus Modules" sortOrder="800">
+                    <resource id="SMCstylus_StagingBridge::root" title="Staging Bridge" sortOrder="940">
+                        <resource id="SMCstylus_StagingBridge::help" title="Help" sortOrder="5"/>
+                        <resource id="SMCstylus_StagingBridge::about" title="About Page" sortOrder="10"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

@@ -1,0 +1,67 @@
+What it does,What it does
+Address pinning,Address pinning
+A plugin on Magento's Curl client pins .localhost hosts to the container's host gateway.,A plugin on Magento's Curl client pins .localhost hosts to the container's host gateway.
+TLS kept intact,TLS kept intact
+Only the address is pinned; the certificate must still match the hostname and chain to a trusted authority.,Only the address is pinned; the certificate must still match the hostname and chain to a trusted authority.
+Scoped,Scoped
+"Acts only on the reserved .localhost TLD, and only when a host gateway is actually mapped in.","Acts only on the reserved .localhost TLD, and only when a host gateway is actually mapped in."
+Requirements,Requirements
+Host gateway,Host gateway
+docker-compose.yml must map host.docker.internal via extra_hosts: host-gateway.,docker-compose.yml must map host.docker.internal via extra_hosts: host-gateway.
+Development CA,Development CA
+"The mkcert root certificate must be trusted in the image, or TLS verification fails despite the pinned address.","The mkcert root certificate must be trusted in the image, or TLS verification fails despite the pinned address."
+Map the host gateway,Map the host gateway
+Add host.docker.internal:host-gateway to extra_hosts in docker-compose.yml.,Add host.docker.internal:host-gateway to extra_hosts in docker-compose.yml.
+Trust the development CA,Trust the development CA
+"Copy the mkcert root certificate into the image and run update-ca-certificates, or calls will fail TLS verification.","Copy the mkcert root certificate into the image and run update-ca-certificates, or calls will fail TLS verification."
+Disable on live,Disable on live
+Run php bin/magento module:disable SMCstylus_StagingBridge before deploying to production; it has no purpose there.,Run php bin/magento module:disable SMCstylus_StagingBridge before deploying to production; it has no purpose there.
+What it does and what it connects,What it does and what it connects
+"This module has one functional piece: `SMCstylus\StagingBridge\Plugin\LoopbackResolver`, wired in `etc/di.xml` onto `Magento\Framework\HTTP\Client\Curl` with `beforeGet` and `beforePost`. Every outbound call Magento makes through that client, from any module, passes through it. Nothing else in the codebase needs to know the bridge exists.","This module has one functional piece: `SMCstylus\StagingBridge\Plugin\LoopbackResolver`, wired in `etc/di.xml` onto `Magento\Framework\HTTP\Client\Curl` with `beforeGet` and `beforePost`. Every outbound call Magento makes through that client, from any module, passes through it. Nothing else in the codebase needs to know the bridge exists."
+"What it connects: this staging container to the other local services running on the same host machine, such as the site's own API and any WordPress installs, all published under the reserved `.localhost` TLD. It carries no application data of its own. For each outbound call it only changes which network address a hostname resolves to, and only for the duration of that one call.","What it connects: this staging container to the other local services running on the same host machine, such as the site's own API and any WordPress installs, all published under the reserved `.localhost` TLD. It carries no application data of its own. For each outbound call it only changes which network address a hostname resolves to, and only for the duration of that one call."
+"The plugin inspects only the request's host. It never reads or changes the request body, headers, credentials, or the response.","The plugin inspects only the request's host. It never reads or changes the request body, headers, credentials, or the response."
+How the pinning works,How the pinning works
+"Inside a container, glibc resolves **every** `.localhost` name to loopback before `/etc/hosts` or DNS are consulted, so such a name always points back at the container itself. An `extra_hosts` entry, a Docker network alias and the embedded resolver are all powerless against this; pinning the address at the cURL level is the only layer that can override it.","Inside a container, glibc resolves **every** `.localhost` name to loopback before `/etc/hosts` or DNS are consulted, so such a name always points back at the container itself. An `extra_hosts` entry, a Docker network alias and the embedded resolver are all powerless against this; pinning the address at the cURL level is the only layer that can override it."
+"Before a `GET` or `POST` call leaves the Curl client, the plugin reads the target host from the request URI.","Before a `GET` or `POST` call leaves the Curl client, the plugin reads the target host from the request URI."
+"If the host does not end in `.localhost`, the plugin does nothing and the call proceeds unchanged. Bare `localhost` is left alone too: inside the container it means the container itself.","If the host does not end in `.localhost`, the plugin does nothing and the call proceeds unchanged. Bare `localhost` is left alone too: inside the container it means the container itself."
+"For a matching host, it resolves `host.docker.internal` and treats a successful lookup as the container's host gateway. The result is cached for the rest of the request.","For a matching host, it resolves `host.docker.internal` and treats a successful lookup as the container's host gateway. The result is cached for the rest of the request."
+"If the gateway cannot be resolved, the call is left alone; it then fails or succeeds exactly as it would without this module installed.","If the gateway cannot be resolved, the call is left alone; it then fails or succeeds exactly as it would without this module installed."
+"If the gateway is available, the plugin adds `CURLOPT_RESOLVE` for that host and port (port 80 for `http`, 443 for `https` when none is given in the URI), pointing it at the gateway address instead of whatever DNS or `/etc/hosts` would otherwise return. The calling module's own cURL options are kept.","If the gateway is available, the plugin adds `CURLOPT_RESOLVE` for that host and port (port 80 for `http`, 443 for `https` when none is given in the URI), pointing it at the gateway address instead of whatever DNS or `/etc/hosts` would otherwise return. The calling module's own cURL options are kept."
+"Only the address is pinned. The connection still negotiates TLS normally, and the certificate served by the target still has to match the requested hostname and chain to a trusted authority.","Only the address is pinned. The connection still negotiates TLS normally, and the certificate served by the target still has to match the requested hostname and chain to a trusted authority."
+The bridge needs two things outside its own code to do anything at all. Without them it stays silently inert rather than failing loudly.,The bridge needs two things outside its own code to do anything at all. Without them it stays silently inert rather than failing loudly.
+Requirement,Requirement
+What it needs,What it needs
+Why,Why
+Host gateway mapping,Host gateway mapping
+`host.docker.internal:host-gateway` added to `extra_hosts` in `docker-compose.yml`.,`host.docker.internal:host-gateway` added to `extra_hosts` in `docker-compose.yml`.
+"Without it the gateway lookup fails, the plugin treats the gateway as unavailable, and every `.localhost` call keeps resolving to the container itself.","Without it the gateway lookup fails, the plugin treats the gateway as unavailable, and every `.localhost` call keeps resolving to the container itself."
+Trusted development CA,Trusted development CA
+The mkcert root certificate installed in the image and registered with `update-ca-certificates`.,The mkcert root certificate installed in the image and registered with `update-ca-certificates`.
+"The plugin never turns off certificate verification, so the certificate served by the target still has to validate against a CA the container trusts.","The plugin never turns off certificate verification, so the certificate served by the target still has to validate against a CA the container trusts."
+Reserved TLD,Reserved TLD
+"Target hosts must end in `.localhost`, for example `api.example.localhost`.","Target hosts must end in `.localhost`, for example `api.example.localhost`."
+"Any other hostname, bare `localhost` included, is left untouched, by design.","Any other hostname, bare `localhost` included, is left untouched, by design."
+Safety: staging only,Safety: staging only
+"This module has no purpose outside a local or staging Docker setup, because `.localhost` cannot resolve to anything meaningful in production DNS. Disable it deliberately before deploying to a live environment.","This module has no purpose outside a local or staging Docker setup, because `.localhost` cannot resolve to anything meaningful in production DNS. Disable it deliberately before deploying to a live environment."
+"None of its actions are destructive or irreversible. It never writes to the database, never touches a file, and never changes what is sent in a request, only which IP address one hostname resolves to for a single outbound call. Disabling the module, or simply not mapping the host gateway, returns every call to Magento's ordinary resolution with nothing to clean up afterwards.","None of its actions are destructive or irreversible. It never writes to the database, never touches a file, and never changes what is sent in a request, only which IP address one hostname resolves to for a single outbound call. Disabling the module, or simply not mapping the host gateway, returns every call to Magento's ordinary resolution with nothing to clean up afterwards."
+"It only affects Magento's own Curl client, `Magento\Framework\HTTP\Client\Curl`. Calls made through any other HTTP client in the codebase are not touched by this plugin.","It only affects Magento's own Curl client, `Magento\Framework\HTTP\Client\Curl`. Calls made through any other HTTP client in the codebase are not touched by this plugin."
+Troubleshooting,Troubleshooting
+Symptom,Symptom
+Cause and fix,Cause and fix
+A call to a `.localhost` host times out or hits the wrong service,A call to a `.localhost` host times out or hits the wrong service
+"The host gateway is not mapped. Add `host.docker.internal:host-gateway` under `extra_hosts` in `docker-compose.yml`, then recreate the container; a running container does not pick up a new mapping until it restarts.","The host gateway is not mapped. Add `host.docker.internal:host-gateway` under `extra_hosts` in `docker-compose.yml`, then recreate the container; a running container does not pick up a new mapping until it restarts."
+The call fails on certificate verification,The call fails on certificate verification
+"The mkcert root CA is not trusted inside the image. The plugin only pins the address, it never disables certificate checking. Install the root certificate and run `update-ca-certificates`, then rebuild the image.","The mkcert root CA is not trusted inside the image. The plugin only pins the address, it never disables certificate checking. Install the root certificate and run `update-ca-certificates`, then rebuild the image."
+The plugin appears to do nothing,The plugin appears to do nothing
+"Confirm the target host ends in `.localhost`; any other host, bare `localhost` included, is left alone by design. Also confirm the module itself is enabled.","Confirm the target host ends in `.localhost`; any other host, bare `localhost` included, is left alone by design. Also confirm the module itself is enabled."
+Changes to the plugin do not take effect after editing `di.xml`,Changes to the plugin do not take effect after editing `di.xml`
+"Magento caches which plugins apply to a class in the configuration cache, and compiles them in production mode. Flush the configuration cache, or recompile in production mode, after touching `di.xml`.","Magento caches which plugins apply to a class in the configuration cache, and compiles them in production mode. Flush the configuration cache, or recompile in production mode, after touching `di.xml`."
+A neighbouring service works from a browser but not from Magento,A neighbouring service works from a browser but not from Magento
+"The browser resolves `.localhost` on the host machine, where it correctly points at loopback. Magento runs inside the container, where the same name means something else entirely; this mismatch is exactly what the bridge exists to work around for server-side calls.","The browser resolves `.localhost` on the host machine, where it correctly points at loopback. Magento runs inside the container, where the same name means something else entirely; this mismatch is exactly what the bridge exists to work around for server-side calls."
+SMCstylus Staging Bridge - About,SMCstylus Staging Bridge - About
+SMCstylus Staging Bridge - Help,SMCstylus Staging Bridge - Help
+Staging Bridge,Staging Bridge
+Help,Help
+About,About
+SMCstylus Modules,SMCstylus Modules
+About Page,About Page
