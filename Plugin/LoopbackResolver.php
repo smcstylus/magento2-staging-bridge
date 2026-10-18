@@ -41,6 +41,7 @@ declare(strict_types=1);
 namespace SMCstylus\StagingBridge\Plugin;
 
 use Magento\Framework\HTTP\Client\Curl;
+use SMCstylus\MainCore\Logger\LoggerManager;
 
 class LoopbackResolver
 {
@@ -56,6 +57,10 @@ class LoopbackResolver
      * @var string|false|null
      */
     private $gateway;
+
+    public function __construct(private readonly LoggerManager $loggerManager)
+    {
+    }
 
     /**
      * === SECTION: Before get
@@ -98,6 +103,8 @@ class LoopbackResolver
 
         $gateway = $this->gateway();
         if ($gateway === false) {
+            $this->loggerManager->getForModule('SMCstylus_StagingBridge')
+                ->warning('Local address left unpinned: the gateway host does not resolve', ['host' => $host, 'gateway' => self::GATEWAY_HOST]);
             return;
         }
 
@@ -113,6 +120,8 @@ class LoopbackResolver
         } catch (\Throwable $e) {
             // A transport that will not take the option simply stays unpinned;
             // the caller then fails exactly as it would without this module.
+            $this->loggerManager->getForModule('SMCstylus_StagingBridge')
+                ->warning('Local address left unpinned', ['host' => $host, 'error' => $e->getMessage()]);
         }
     }
 
