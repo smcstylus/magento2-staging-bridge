@@ -2,7 +2,7 @@
     "name": "smcstylus/module-staging-bridge",
     "description": "SMCstylus Staging Bridge (Magento 2) – lets a Magento staging container reach the neighbouring local services published under the reserved .localhost TLD, without weakening TLS. Development/staging only.",
     "type": "magento2-module",
-    "version": "1.2.4",
+    "version": "1.2.5",
     "license": "MIT",
     "require": {
         "php": ">=8.1",
@@ -50,14 +50,14 @@
                 "docs": "https://github.com/smcstylus/magento2-staging-bridge#readme",
                 "changelog": "https://github.com/smcstylus/magento2-staging-bridge/blob/main/CHANGELOG.md"
             },
-            "release_date": "2026-10-18",
+            "release_date": "2026-10-19",
             "magento": {
                 "min": "2.4.5",
                 "maxTested": "2.4.6-p15"
             },
             "php": {
                 "min": "8.1",
-                "maxTested": "8.3"
+                "maxTested": "8.2"
             },
             "requires": [
                 "SMCstylus_MainCore>=1.7.0"

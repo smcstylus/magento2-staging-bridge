@@ -10,7 +10,7 @@
 **Let a Magento staging container reach the other local services published under `.localhost` — without weakening TLS.**
 
 [![Magento](https://img.shields.io/badge/Magento-2.4.5%20–%202.4.6--p15-EE672F?logo=magento&logoColor=white)](#requirements)
-[![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.3-777BB4?logo=php&logoColor=white)](#requirements)
+[![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.2-777BB4?logo=php&logoColor=white)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Staging only](https://img.shields.io/badge/scope-staging%20only-d97706)](#on-live)
 
@@ -88,7 +88,7 @@ It never writes to the database or a file, and never changes what a request send
 ## Requirements
 
 - Magento Open Source 2.4.5 – 2.4.6-p15
-- PHP 8.1 – 8.3
+- PHP 8.1 – 8.2
 - [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.7.0
 
 `docker-compose.yml` must map the host gateway:
