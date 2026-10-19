@@ -89,7 +89,7 @@ It never writes to the database or a file, and never changes what a request send
 
 - Magento Open Source 2.4.5 – 2.4.6-p15
 - PHP 8.1 – 8.2
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.7.0
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.8.4
 
 `docker-compose.yml` must map the host gateway:
 
