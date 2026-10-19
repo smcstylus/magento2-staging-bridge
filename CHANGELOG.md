@@ -1,7 +1,19 @@
 # Changelog
 
-All notable changes to this module are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Toate modificările importante ale modulului sunt documentate în acest fișier.
+
+Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+> Schiță generată din istoricul Git al modulului; intrările sunt mesaje de commit,
+> nu note de release scrise pentru utilizatori. Revizuiește înainte de publicare.
+
+## [Unreleased]
+
+## [1.2.2] - 2026-10-19
+
+### Fixed
+
+- `composer.json` requires SMCstylus Main Core 1.7.0 or later, the version that provides the shared Help page this module uses (it asked for 1.6.0).
 
 ## [1.2.1] - 2026-10-18
 
@@ -11,5 +23,49 @@ All notable changes to this module are documented here. The format follows
 
 ## [1.2.0] - 2026-10-18
 
-First public release, under the MIT licence. The version continues the module's private
-numbering, so an installation already running it upgrades with `setup:upgrade` as usual.
+### Fixed
+
+- The plugin set `CURLOPT_RESOLVE` with `setOptions()`, which replaces every option the
+  calling module had set on the client (timeouts, TLS or redirect settings); it now adds the
+  option with `setOption()` and leaves the caller's own untouched.
+- Bare `localhost` is no longer pinned to the host gateway: inside the container it means
+  the container itself. Only `*.localhost` names are.
+
+### Added
+
+- Translations: en, ro, fr, de, it (`xx.csv` and `xx_XX.csv`).
+- `Test/check-loopback-resolver.php`, a self-check run in the stage container.
+
+### Changed
+
+- README and Help no longer promise an About-page status report that does not exist.
+- Correct tested Magento version (2.4.6-p15), magento2-* repository naming and links.
+
+## [1.1.1] - 2026-09-16
+
+### Changed
+
+- Unify admin page titles
+
+## [1.1.0] - 2026-09-16
+
+### Changed
+
+- Add shared Help page
+
+## [1.0.2] - 2026-09-16
+
+### Added
+
+- About page on the shared SMCstylus layout
+
+## [1.0.1] - 2026-09-16
+
+### Added
+
+- Reach neighbouring .localhost services from the container
+
+### Changed
+
+- Relicense under MIT
+
