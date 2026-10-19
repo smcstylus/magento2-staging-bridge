@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Staging only](https://img.shields.io/badge/scope-staging%20only-d97706)](#on-live)
 
-[Why](#why) · [What it does](#what-it-does) · [Requirements](#requirements) · [On live](#on-live) · [Documentation](https://smcstylus.com/docs/magento/modules/staging-bridge)
+[Why](#why) · [What it does](#what-it-does) · [Requirements](#requirements) · [On live](#on-live) · [Documentation](https://github.com/smcstylus/magento2-staging-bridge#readme)
 
 </div>
 
@@ -134,7 +134,7 @@ Click the screenshot to view it at full size.
 ## Links
 
 - [Repository](https://github.com/smcstylus/magento2-staging-bridge)
-- [Documentation](https://smcstylus.com/docs/magento/modules/staging-bridge)
+- [Documentation](https://github.com/smcstylus/magento2-staging-bridge#readme)
 - [Changelog](https://github.com/smcstylus/magento2-staging-bridge/blob/main/CHANGELOG.md)
 
 ## License
