@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_StagingBridge – Loopback Resolver
- * ============================================================
+ * SMCstylus_StagingBridge – Loopback Resolver.
  *
  * Lets this staging container reach the neighbouring local
  * services, which are published under the reserved `.localhost`
@@ -30,13 +26,13 @@ declare(strict_types=1);
  * Bare `localhost` is left alone: inside the container it means the
  * container itself, and a call there must stay there.
  *
- * @package   SMCstylus_StagingBridge
- * @category  Plugin
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-staging-bridge
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\StagingBridge\Plugin;
 

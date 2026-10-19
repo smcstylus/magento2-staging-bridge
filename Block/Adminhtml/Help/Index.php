@@ -1,21 +1,17 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_StagingBridge – Help page block
- * ============================================================
+ * SMCstylus_StagingBridge – Help page block.
  *
  * The bridge manual. Content only: the shared template in
  * SMCstylus_MainCore turns these sections into the page.
  *
- * @package   SMCstylus_StagingBridge
- * @category  Block
- * @version   1.0.2
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-staging-bridge
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\StagingBridge\Block\Adminhtml\Help;
 

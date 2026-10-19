@@ -1,8 +1,6 @@
 <?php
 /**
- * ============================================================
- *  SMCstylus_StagingBridge – Module Registration
- * ============================================================
+ * SMCstylus_StagingBridge – Module Registration.
  *
  * Staging-only helper. It lets a Magento staging container reach
  * the other local services on the same machine, which are
@@ -11,12 +9,10 @@
  * Disable it on live: it has no purpose there, and a module that
  * does nothing in production should not be running in production.
  *
- * @package   SMCstylus_StagingBridge
- * @category  Registration
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-staging-bridge
  */
 
 use Magento\Framework\Component\ComponentRegistrar;

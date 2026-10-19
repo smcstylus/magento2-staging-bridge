@@ -2,7 +2,7 @@
     "name": "smcstylus/module-staging-bridge",
     "description": "SMCstylus Staging Bridge (Magento 2) – lets a Magento staging container reach the neighbouring local services published under the reserved .localhost TLD, without weakening TLS. Development/staging only.",
     "type": "magento2-module",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "license": "MIT",
     "require": {
         "php": ">=8.1",
@@ -21,28 +21,20 @@
         {
             "name": "Mihai Calin Simion",
             "email": "simion.mihai.calin@gmail.com",
-            "support": {
-        "issues": "https://www.smcstylus.com/support",
-        "source": "https://github.com/smcstylus/magento2-staging-bridge"
-    },
-    "homepage": "https://www.smcstylus.com/",
+            "homepage": "https://smcstylus.com",
             "role": "Lead Developer"
         },
         {
             "name": "SMCstylus Dev Team",
-            "support": {
-        "issues": "https://www.smcstylus.com/support",
-        "source": "https://github.com/smcstylus/magento2-staging-bridge"
-    },
-    "homepage": "https://www.smcstylus.com/",
+            "homepage": "https://www.smcstylus.com/",
             "role": "Maintainer"
         }
     ],
     "support": {
-        "issues": "https://www.smcstylus.com/support",
+        "issues": "https://github.com/smcstylus/magento2-staging-bridge/issues",
         "source": "https://github.com/smcstylus/magento2-staging-bridge"
     },
-    "homepage": "https://www.smcstylus.com/",
+    "homepage": "https://github.com/smcstylus/magento2-staging-bridge",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "extra": {
@@ -56,7 +48,7 @@
             "urls": {
                 "repository": "https://github.com/smcstylus/magento2-staging-bridge",
                 "docs": "https://smcstylus.com/docs/magento/modules/staging-bridge",
-                "changelog": "https://smcstylus.com/changelog/magento/modules/staging-bridge"
+                "changelog": "https://github.com/smcstylus/magento2-staging-bridge/blob/main/CHANGELOG.md"
             },
             "release_date": "2026-10-18",
             "magento": {

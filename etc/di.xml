@@ -1,20 +1,16 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_StagingBridge – DI Configuration
- * ============================================================
+ * SMCstylus_StagingBridge – DI Configuration.
  *
  * Applies to every Magento HTTP client call, so any module that
  * talks to a neighbouring local service benefits without knowing
  * this module exists.
  *
- * @package   SMCstylus_StagingBridge
- * @category  Configuration
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-staging-bridge
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

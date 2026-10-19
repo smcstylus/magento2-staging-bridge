@@ -1,21 +1,17 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_StagingBridge – Module Declaration
- * ============================================================
+ * SMCstylus_StagingBridge – Module Declaration.
  *
- * @package   SMCstylus_StagingBridge
- * @category  Config
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-staging-bridge
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="SMCstylus_StagingBridge" setup_version="1.2.2">
+    <module name="SMCstylus_StagingBridge" setup_version="1.2.3">
         <sequence>
             <module name="SMCstylus_MainCore"/>
         </sequence>
