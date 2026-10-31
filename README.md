@@ -134,10 +134,12 @@ Click the screenshot to view it at full size.
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-staging-bridge)
-- [Documentation](https://github.com/smcstylus/magento2-staging-bridge#readme)
-- [Changelog](https://github.com/smcstylus/magento2-staging-bridge/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-staging-bridge>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-staging-bridge/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
